@@ -49,6 +49,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // iOS Safari and the Telegram WebView zoom the page when focusing an input
+  // with font-size below 16px. Lock the scale so the fixed mobile layout never
+  // overflows the screen; pinch zoom is not needed inside the mini app.
+  maximumScale: 1,
   viewportFit: "cover",
   themeColor: "#101214"
 };
