@@ -118,7 +118,7 @@ describe("CheckView", () => {
     expect(screen.getByText(/1 из 1/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Есть" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Мало" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Купить" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Нет" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Срочно" })).not.toBeInTheDocument();
   });
 
@@ -147,7 +147,7 @@ describe("CheckView", () => {
     expect(buttons).toHaveLength(3);
     expect(buttons[0]).toHaveTextContent("Есть");
     expect(buttons[1]).toHaveTextContent("Мало");
-    expect(buttons[2]).toHaveTextContent("Купить");
+    expect(buttons[2]).toHaveTextContent("Нет");
     expect(group.querySelectorAll(".ds-check-status__dot")).toHaveLength(3);
   });
 

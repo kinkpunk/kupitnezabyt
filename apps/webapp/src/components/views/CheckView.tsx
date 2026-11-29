@@ -6,19 +6,10 @@ import React from "react";
 
 import { formatError } from "../../lib/format";
 import type { Category, CheckSession, CheckSessionItem } from "../../lib/types";
-import { checkActionLabels } from "../../lib/ui";
+import { uiStatusLabels, uiStatusToItemStatus, uiStatusCycle, type UiItemStatus } from "../../lib/ui";
 import { EmptyState, SectionHeader } from "../common";
 import { Button } from "../ui/Button";
 import { ProgressBar } from "../ui/ProgressBar";
-
-const statusButtonOrder = ["IN_STOCK", "LOW", "NEED_BUY"] as const;
-type CheckStatus = (typeof statusButtonOrder)[number];
-
-const statusToneByStatus: Record<CheckStatus, "ok" | "warn" | "bad"> = {
-  IN_STOCK: "ok",
-  LOW: "warn",
-  NEED_BUY: "bad"
-};
 
 export function CheckView({
   checkSession,
@@ -64,18 +55,17 @@ export function CheckView({
   const currentPosition =
     checkSession?.status === "IN_PROGRESS" && currentCheckItem ? checkedCount + 1 : checkedCount;
 
-  function renderStatusButton(status: CheckStatus) {
-    const tone = statusToneByStatus[status];
+  function renderStatusButton(status: UiItemStatus) {
     return (
       <Button
         key={status}
-        className={`ds-check-status ds-check-status--${tone}`}
+        className={`ds-check-status ds-check-status--${status}`}
         disabled={Boolean(pendingCheckItemName)}
         variant="ghost"
-        onClick={() => handleStatus(status)}
+        onClick={() => handleStatus(uiStatusToItemStatus(status))}
       >
-        <span aria-hidden="true" className={`ds-check-status__dot ds-check-status__dot--${tone}`} />
-        {checkActionLabels[status]}
+        <span aria-hidden="true" className={`ds-check-status__dot ds-check-status__dot--${status}`} />
+        {uiStatusLabels[status]}
       </Button>
     );
   }
@@ -138,7 +128,7 @@ export function CheckView({
             </p>
           ) : null}
           <div className="ds-check-status-list" role="group" aria-label="Статус товара">
-            {statusButtonOrder.map((status) => renderStatusButton(status))}
+            {uiStatusCycle.map((status) => renderStatusButton(status))}
           </div>
         </div>
       ) : (

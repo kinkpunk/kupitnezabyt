@@ -17,7 +17,7 @@ describe("renderItemCheckNotification", () => {
     expect(notification.buttons.flat().map((button) => button.text)).toEqual([
       "Есть",
       "Мало",
-      "Купить",
+      "Нет",
       "Позже",
       "Открыть"
     ]);

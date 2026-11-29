@@ -40,7 +40,7 @@ export function renderItemCheckNotification(
         statusButton("Мало", input.itemId, "LOW")
       ],
       [
-        statusButton("Купить", input.itemId, "NEED_BUY"),
+        statusButton("Нет", input.itemId, "NEED_BUY"),
         {
           text: "Позже",
           callbackData: createItemReminderSnoozeCallbackData(input.itemId, 3)

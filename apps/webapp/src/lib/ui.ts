@@ -11,13 +11,6 @@ export const uiStatusLabels: Record<UiItemStatus, string> = {
   bad: "Нет"
 };
 
-/** Подписи кнопок экрана проверки (ДС §3): действие «Купить» вместо состояния «Нет». */
-export const checkActionLabels: Record<Exclude<ItemStatus, "PAUSED">, string> = {
-  IN_STOCK: "Есть",
-  LOW: "Мало",
-  NEED_BUY: "Купить"
-};
-
 /** Фильтр товаров по статусу в шапке категории (ДС §3). */
 export type CategoryStatusFilter = "all" | "in_stock" | "low" | "need_buy";
 

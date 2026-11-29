@@ -44,7 +44,7 @@ test("user can run a step-by-step category check and search in different ways", 
   await checkCard.getByRole("button", { name: "Мало" }).click();
   await expect(checkCard.locator("h2")).not.toHaveText(firstCheckedName);
   const secondCheckedName = (await checkCard.locator("h2").textContent())?.trim() ?? "";
-  await checkCard.getByRole("button", { name: "Купить" }).click();
+  await checkCard.getByRole("button", { name: "Нет" }).click();
   await expect(page.getByText("Проверка завершена")).toBeVisible();
 
   const chipLabelByItem = new Map([
