@@ -132,12 +132,14 @@ Auth exchange endpoints return:
 }
 ```
 
-`consentRecorded` reports whether the user has accepted both the current
-Terms of Service and Privacy Policy. Public auth endpoints (`telegram`,
-`email/verify`, and the OAuth `start` endpoints) accept an optional
-`consent` object in the request body. It records the acceptance on user
-creation and refreshes it when the submitted document versions differ from
-the stored ones:
+`consentRecorded` reports whether the user has accepted the current versions
+of both the Terms of Service and Privacy Policy: when the stored document
+versions differ from `TERMS_VERSION` / `PRIVACY_VERSION`, the flag is `false`
+and the webapp shows the re-acceptance screen. Public auth endpoints
+(`telegram`, `email/verify`, and the OAuth `start` endpoints) accept an
+optional `consent` object in the request body. It records the acceptance on
+user creation and refreshes it when the submitted document versions differ
+from the stored ones:
 
 ```json
 {

@@ -67,8 +67,6 @@ export default function Home() {
       <OnboardingModal
         error={state.error}
         onCloseError={() => state.setError(null)}
-        onboardingStep={state.onboardingStep}
-        setOnboardingStep={state.setOnboardingStep}
         selectedStarterCategories={state.selectedStarterCategories}
         setSelectedStarterCategories={state.setSelectedStarterCategories}
         starterItems={state.starterItems}
@@ -76,7 +74,6 @@ export default function Home() {
         starterCategories={starterCategories}
         starterItemHints={starterItemHints}
         starterCategoryOptions={state.starterCategoryOptions}
-        onAdvanceToStarterItems={state.handleAdvanceToStarterItems}
         onFinish={state.handleFinishOnboarding}
       />
     );

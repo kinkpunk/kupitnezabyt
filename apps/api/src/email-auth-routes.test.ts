@@ -166,7 +166,9 @@ describe("email auth routes", () => {
       id: "user-1",
       email: "user@example.com",
       termsAcceptedAt: new Date("2026-09-23T10:00:00.000Z"),
-      privacyAcceptedAt: new Date("2026-09-23T10:00:00.000Z")
+      termsAcceptedVersion: "1.0.0",
+      privacyAcceptedAt: new Date("2026-09-23T10:00:00.000Z"),
+      privacyAcceptedVersion: "1.0.0"
     });
 
     const response = await app.inject({
@@ -231,7 +233,9 @@ describe("email auth routes", () => {
       id: "user-1",
       email: "user@example.com",
       termsAcceptedAt: new Date("2026-09-20T10:00:00.000Z"),
-      privacyAcceptedAt: new Date("2026-09-20T10:00:00.000Z")
+      termsAcceptedVersion: "1.0.0",
+      privacyAcceptedAt: new Date("2026-09-20T10:00:00.000Z"),
+      privacyAcceptedVersion: "1.0.0"
     });
 
     const response = await app.inject({

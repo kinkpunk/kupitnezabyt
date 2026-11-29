@@ -31,8 +31,8 @@ export async function waitForApiHealth(request: APIRequestContext): Promise<void
   );
 }
 
-// Проходит онбординг стандартным путём: подтверждает стартовые категории
-// (включая «Еда») и пропускает добавление стартовых товаров.
+// Проходит онбординг стандартным путём: подтверждает предвыбранные стартовые
+// категории (включая «Еда»), не создавая стартовых товаров.
 export async function finishOnboardingIfNeeded(page: Page): Promise<void> {
   // exact: true — иначе подстрока «Начать» матчит, например, CTA «Начать проверку»
   // из empty-стейта главной, и хелпер уходит не на тот экран.
@@ -46,10 +46,11 @@ export async function finishOnboardingIfNeeded(page: Page): Promise<void> {
     return;
   }
 
+  // Стартовые товары предзаполнены — очищаем поля, чтобы не засорять БД.
+  for (const label of ["Стартовый товар 1", "Стартовый товар 2", "Стартовый товар 3"]) {
+    await page.getByLabel(label).fill("");
+  }
   await startButton.click();
-  await page.getByRole("button", { name: "Продолжить" }).click();
-  await page.getByRole("button", { name: "Пропустить" }).click();
-  await page.getByRole("button", { name: "Создать и начать" }).click();
 }
 
 // Проходит онбординг, полностью пропуская создание стартовых данных,
@@ -64,10 +65,5 @@ export async function skipOnboardingIfNeeded(page: Page): Promise<void> {
     return;
   }
 
-  await startButton.click();
-  // Пропускаем выбор стартовых категорий, чтобы не создавать лишние данные в БД
   await page.getByRole("button", { name: "Пропустить" }).click();
-  // Пропускаем добавление стартовых товаров
-  await page.getByRole("button", { name: "Пропустить" }).click();
-  await page.getByRole("button", { name: "Создать и начать" }).click();
 }

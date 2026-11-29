@@ -104,7 +104,9 @@ describe("me routes", () => {
     mockPrisma.user.update.mockResolvedValue({
       id: "user-1",
       termsAcceptedAt: new Date("2026-09-23T10:00:00.000Z"),
-      privacyAcceptedAt: new Date("2026-09-23T10:00:00.000Z")
+      termsAcceptedVersion: "1.0.0",
+      privacyAcceptedAt: new Date("2026-09-23T10:00:00.000Z"),
+      privacyAcceptedVersion: "1.0.0"
     });
 
     const response = await app.inject({

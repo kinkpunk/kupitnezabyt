@@ -1,5 +1,5 @@
 import type { Prisma } from "@kupitnezabyt/database";
-import { isLegalConsent } from "@kupitnezabyt/shared";
+import { isLegalConsent, PRIVACY_VERSION, TERMS_VERSION } from "@kupitnezabyt/shared";
 import type { LegalConsent } from "@kupitnezabyt/shared";
 
 export type UserConsentColumns = {
@@ -20,10 +20,18 @@ export function readLegalConsent(value: unknown): LegalConsent | null {
   return isLegalConsent(value) ? value : null;
 }
 
-export function hasRecordedConsent(
-  user: Pick<UserConsentColumns, "termsAcceptedAt" | "privacyAcceptedAt"> | null | undefined
-): boolean {
-  return Boolean(user?.termsAcceptedAt && user?.privacyAcceptedAt);
+/**
+ * Consent counts as recorded only for the current document versions: after a
+ * TERMS_VERSION / PRIVACY_VERSION bump users must re-accept (ДС: экран
+ * «Обновление условий»).
+ */
+export function hasRecordedConsent(user: UserConsentColumns | null | undefined): boolean {
+  return Boolean(
+    user?.termsAcceptedAt &&
+      user.termsAcceptedVersion === TERMS_VERSION &&
+      user.privacyAcceptedAt &&
+      user.privacyAcceptedVersion === PRIVACY_VERSION
+  );
 }
 
 export function buildConsentCreateData(consent: LegalConsent | null): Prisma.UserCreateInput {

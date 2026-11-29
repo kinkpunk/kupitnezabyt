@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@kupitnezabyt/shared";
 
 import {
   buildConsentCreateData,
@@ -8,8 +9,8 @@ import {
 } from "./legal.js";
 
 const consent = {
-  termsVersion: "1.0.0",
-  privacyVersion: "1.0.0",
+  termsVersion: TERMS_VERSION,
+  privacyVersion: PRIVACY_VERSION,
   acceptedAt: "2026-09-23T10:00:00.000Z"
 };
 
@@ -80,11 +81,18 @@ describe("legal consent helpers", () => {
     });
   });
 
-  it("reports consent as recorded only when both documents are accepted", () => {
-    expect(hasRecordedConsent({ termsAcceptedAt: new Date(), privacyAcceptedAt: new Date() })).toBe(
-      true
-    );
-    expect(hasRecordedConsent({ termsAcceptedAt: new Date(), privacyAcceptedAt: null })).toBe(false);
+  it("reports consent as recorded only for the current document versions", () => {
+    const currentConsent = {
+      termsAcceptedAt: new Date(),
+      termsAcceptedVersion: TERMS_VERSION,
+      privacyAcceptedAt: new Date(),
+      privacyAcceptedVersion: PRIVACY_VERSION
+    };
+
+    expect(hasRecordedConsent(currentConsent)).toBe(true);
+    expect(hasRecordedConsent({ ...currentConsent, privacyAcceptedAt: null })).toBe(false);
+    expect(hasRecordedConsent({ ...currentConsent, termsAcceptedVersion: "0.9.0" })).toBe(false);
+    expect(hasRecordedConsent({ ...currentConsent, privacyAcceptedVersion: "0.9.0" })).toBe(false);
     expect(hasRecordedConsent(null)).toBe(false);
   });
 });

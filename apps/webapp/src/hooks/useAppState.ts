@@ -1,6 +1,7 @@
 "use client";
 
 import type { ItemStatus, LegalConsent } from "@kupitnezabyt/shared";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@kupitnezabyt/shared";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
@@ -74,7 +75,6 @@ import {
   findCategoryWithStatus,
   onboardingStorageKey,
   reminderSnoozeDays,
-  resolveStarterItemCategories,
   starterCategories,
   themeStorageKey,
   type CategoryStatusFilter,
@@ -145,7 +145,6 @@ export function useAppState() {
   const [searchResults, setSearchResults] = useState<Item[]>([]);
   const [hasSearched, setHasSearched] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(false);
-  const [onboardingStep, setOnboardingStep] = useState(0);
   const [selectedStarterCategories, setSelectedStarterCategories] = useState<string[]>([
     "Еда",
     "Аптека",
@@ -253,11 +252,6 @@ export function useAppState() {
     const names = selectedStarterCategories.length ? selectedStarterCategories : starterCategories;
     return [...new Set(names)];
   }, [selectedStarterCategories]);
-
-  function handleAdvanceToStarterItems() {
-    setStarterItems((current) => resolveStarterItemCategories(current, starterCategoryOptions));
-    setOnboardingStep(2);
-  }
 
   const archivedStandaloneItems = useMemo(
     () => archivedItems.filter((item) => !item.category?.archivedAt),
@@ -1194,7 +1188,6 @@ export function useAppState() {
     await completeOnboarding(token);
     window.localStorage.setItem(onboardingStorageKey, "true");
     setShowOnboarding(false);
-    setOnboardingStep(0);
     setActiveTab("home");
     await refreshActiveData(token);
   }
@@ -1474,7 +1467,6 @@ export function useAppState() {
     setWorkspaceInvitations([]);
     setWorkspaceLoadFailed(false);
     setShowOnboarding(false);
-    setOnboardingStep(0);
     setConsentRecorded(null);
     setTermsAccepted(false);
     setPrivacyAccepted(false);
@@ -1666,8 +1658,6 @@ export function useAppState() {
     searchResults,
     hasSearched,
     showOnboarding,
-    onboardingStep,
-    setOnboardingStep,
     selectedStarterCategories,
     setSelectedStarterCategories,
     starterItems,
@@ -1772,7 +1762,6 @@ export function useAppState() {
     handleCheckStatus,
     handleCancelCheck,
     handleFinishOnboarding,
-    handleAdvanceToStarterItems,
     handleSearchItems,
     clearSearchSession,
     clearWorkspaceScopedState,
@@ -1798,7 +1787,12 @@ const consentRequiredMessage =
   "Чтобы войти, примите Условия использования и Политику конфиденциальности.";
 
 function hasProfileConsent(userProfile: UserProfile): boolean {
-  return Boolean(userProfile.termsAcceptedAt && userProfile.privacyAcceptedAt);
+  return Boolean(
+    userProfile.termsAcceptedAt &&
+      userProfile.termsAcceptedVersion === TERMS_VERSION &&
+      userProfile.privacyAcceptedAt &&
+      userProfile.privacyAcceptedVersion === PRIVACY_VERSION
+  );
 }
 
 function isNotFoundError(error: unknown): boolean {
