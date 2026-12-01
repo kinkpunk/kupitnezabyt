@@ -193,13 +193,19 @@ test.describe("Screens visual regression", () => {
     await openMenuTab(page, "Архив");
     await expect(page.locator(".ds-product-row").filter({ hasText: "Еда" })).toBeVisible();
     await expect(page.getByText("Еда")).toBeVisible();
-    // Дата архивации зависит от текущего дня — исключаем её из сравнения.
-    // Маска динамического текста даёт субпиксельный шум на границе (~36px) —
-    // допускаем малую разницу, чтобы тест не был флаки.
-    await expect(page).toHaveScreenshot("archive-with-category.png", {
-      mask: [page.locator(".ds-product-row__subtitle").filter({ hasText: /\d/ })],
-      maxDiffPixels: 100
-    });
+    // Дата архивации зависит от текущего дня, а ширина аббревиатуры месяца
+    // («нояб.» шире «дек.») меняла геометрию маски и ловила diff на границе
+    // блока. Фиксируем текст подзаголовка — скриншот становится детерминирован.
+    await page
+      .locator(".ds-product-row__subtitle")
+      .filter({ hasText: /\d/ })
+      .evaluateAll((elements) => {
+        for (const element of elements) {
+          const text = element.textContent ?? "";
+          element.textContent = text.replace(/·.*$/, "· 30 нояб.");
+        }
+      });
+    await expect(page).toHaveScreenshot("archive-with-category.png");
   });
 });
 
