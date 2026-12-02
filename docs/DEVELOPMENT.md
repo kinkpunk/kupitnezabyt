@@ -97,7 +97,7 @@ docker compose --profile telegram up bot worker
 требует локальную PostgreSQL базу, миграции и `DEV_AUTH_ENABLED=true`. Сьют
 включает основной продуктовый flow (`web-first-product-flow.spec.ts`),
 вспомогательные сценарии (`secondary-flows.spec.ts`, `item-sort.spec.ts`,
-`item-reorder.spec.ts`), collaboration beta (`workspace-collaboration.spec.ts`)
+`item-reorder.spec.ts`), совместные списки — beta (`workspace-collaboration.spec.ts`)
 и визуальные спеки со снапшотами (`*-visual.spec.ts`). `pnpm
 test:integration` запускает DB-backed API сценарии с
 `RUN_DB_INTEGRATION_TESTS=1`; обычный `pnpm test` остается быстрым и не требует
